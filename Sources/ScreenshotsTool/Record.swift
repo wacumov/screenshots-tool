@@ -5,6 +5,8 @@ import SwiftUI
 import UIKit
 
 public extension ScreenshotsTool {
+    /// `delay` is how long the view stays on screen before it is saved, for
+    /// one that loads what it shows.
     @MainActor
     @discardableResult
     static func record<Content: View>(
@@ -12,6 +14,7 @@ public extension ScreenshotsTool {
         locale: String,
         path: String = "screenshots",
         size: CGSize? = nil,
+        after delay: Duration = .zero,
         file: StaticString = #filePath,
         @ViewBuilder content: () -> Content
     ) async throws -> URL {
@@ -22,6 +25,11 @@ public extension ScreenshotsTool {
         let host = UIHostingController(
             rootView: content().environment(\.locale, Locale(identifier: locale))
         )
+
+        if delay > .zero {
+            window.rootViewController = host
+            try await Task.sleep(for: delay)
+        }
 
         let config = ViewImageConfig(
             safeArea: size == nil ? window.safeAreaInsets : .zero,

@@ -37,7 +37,7 @@ Files go to `<path>/<locale>/<device>/<name>.png` next to the test file, at the 
 
 ## API
 
-- `ScreenshotsTool.record(_:locale:path:content:)` — renders a view in the key window and saves a PNG.
+- `ScreenshotsTool.record(_:locale:path:content:)` — renders a view in the key window and saves a PNG. Pass `after: .seconds(1)` for a view that loads what it shows.
 - `ScreenshotImage(url)` — a saved PNG as a view.
 - `MarketingScreenshot(_:captionColor:background:content:)` — caption above the screen in a device frame.
 - `DeviceFrame(.iphone | .ipad)` — the frame alone.
